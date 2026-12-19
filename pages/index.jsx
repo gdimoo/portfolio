@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { credits, line, reviews, socials, stats } from '../data/portfolio';
+import { credits, devGithub, devServices, devStack, line, reviews, socials, stats } from '../data/portfolio';
 
 const image = name => `${process.env.NEXT_PUBLIC_BASE_PATH}/images/${name}`;
 
@@ -7,7 +7,7 @@ function Header() {
   return <header className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-b border-line py-3">
     <a className="wordmark" href="#main" aria-label="KGreat หน้าแรก">KGreat<span>.</span></a>
     <nav aria-label="เมนูหลัก" className="flex flex-wrap items-center gap-x-5 text-sm font-semibold md:gap-x-8">
-      <a href="#casting">Casting</a><a href="#reviews">Reviews</a><a href="#studio">AI Studio</a><a href="#contact">ติดต่องาน</a>
+      <a href="#casting">Casting</a><a href="#reviews">Reviews</a><a href="#studio">AI Studio</a><a href="#developer">Developer</a><a href="#contact">ติดต่องาน</a>
     </nav>
   </header>;
 }
@@ -17,9 +17,9 @@ function Hero() {
     <div className="hero-copy">
       <p className="label">Siripra Kingchan · Bangkok</p>
       <h1>K<i>Great</i><span>.</span></h1>
-      <p className="roles">Screen talent<br />&amp; AI media producer</p>
+      <p className="roles">Screen talent, AI producer<br />&amp; developer</p>
       <p className="intro">เกรธค่ะ นักแสดงสมทบและครีเอเตอร์ไลฟ์สไตล์<br className="hidden lg:block" /> รับผลิตภาพและวิดีโอในชื่อ <strong>เสกสื่อ AI by KGreat</strong></p>
-      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><a className="cta" href="#casting">ดูโปรไฟล์ส่งแคส</a><a className="link" href="#studio">บรีฟงาน AI</a></div>
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><a className="cta" href="#casting">ดูโปรไฟล์ส่งแคส</a><a className="link" href="#studio">บรีฟงาน AI</a><a className="link" href="#developer">รับเขียนโปรแกรม &amp; ติว</a></div>
     </div>
     <figure className="portrait"><img src={image('portrait.webp')} width="850" height="1277" fetchPriority="high" alt="เกรธในเดรสสีเงินใต้แสงไฟยามค่ำ" />
       <figcaption><span>Siripra Kingchan</span><span>Portrait</span></figcaption></figure>
@@ -52,12 +52,23 @@ function Studio() {
     <div className="mt-7 flex items-start gap-4 border-t border-line pt-6"><img className="w-14 shrink-0" width="56" height="84" src={image('profile.jpg')} alt="เกรธ" loading="lazy"/><div><h3>พื้นฐานสายเทค</h3><p className="my-2">อดีต Full Stack Developer ที่ PEA หัวหน้าทีมพัฒนาที่ SCG Packaging และนักวิจัย AI ทางการแพทย์ที่มหาวิทยาลัยมหิดล</p><a className="link" href="https://github.com/gdimoo">GitHub ของเกรธ</a></div></div></div></section>;
 }
 
+function Developer() {
+  return <section className="shell chapter split divide" id="developer">
+    <div><p className="label">Developer &amp; Tutor</p><h2>Code <i>&amp; class.</i></h2>
+      <p className="mt-3">นอกจากหน้ากล้อง เกรธเป็นนักพัฒนาซอฟต์แวร์และอาจารย์สอนเขียนโปรแกรมที่ม.อุบลราชธานี มีประสบการณ์ทำระบบจริงในองค์กรขนาดใหญ่ ตอนนี้รับงานเขียนโปรแกรมและติวเตอร์ค่ะ</p>
+      <p className="mt-5 text-sm muted">{devStack.join(' · ')}</p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><a className="cta" href={line}>คุยงานทาง LINE</a><a className="link" href={devGithub}>GitHub ของเกรธ</a></div></div>
+    <div>{devServices.map(([title,text])=><div className="row" key={title}><div><strong>{title}</strong><p className="muted">{text}</p></div></div>)}
+      <div className="mt-6"><h3>ประสบการณ์</h3><p className="mt-2">Senior Full Stack &amp; Team Lead ที่ SCG Packaging (ระบบ APM และ Demand Planning) · Full Stack Developer ที่ PEA · M.Sc. Computer Science มหาวิทยาลัยมหิดล มีงานตีพิมพ์ใน IEEE Access</p></div></div>
+  </section>;
+}
+
 function Contact() {
   return <footer id="contact" className="shell chapter split"><div><p className="label">Bookings &amp; collaborations</p><h2>Get in <i>touch.</i></h2><p>ส่งบท วันถ่าย หรือบรีฟรีวิวมาคุยกับเกรธได้เลยค่ะ<br/>รับบรีฟจากแบรนด์ โพสต์แล้วไม่ลบและไม่ซ่อนค่ะ</p><a className="cta mt-5" href={line}>LINE · Kgreattheflash</a></div>
     <div>{socials.map(([platform,handle,count,url])=><a className="row" href={url} key={platform}><div><strong>{platform}</strong><p className="muted">{handle}</p></div><span>{count}</span></a>)}</div></footer>;
 }
 
 export default function Portfolio() {
-  return <><Head><title>KGreat · Siripra Kingchan | Casting, Creator &amp; AI Studio</title><meta name="description" content="ผลงานการแสดงและรีวิวของเกรธ Siripra Kingchan พร้อมบริการผลิตภาพและวิดีโอ เสกสื่อ AI by KGreat" /></Head>
-    <a className="skip" href="#main">ข้ามไปเนื้อหา</a><Header/><main id="main"><Hero/><Casting/><Reviews/><Studio/></main><Contact/></>;
+  return <><Head><title>KGreat · Siripra Kingchan | Casting, Creator, AI Studio &amp; Developer</title><meta name="description" content="ผลงานการแสดงและรีวิวของเกรธ Siripra Kingchan พร้อมบริการผลิตภาพและวิดีโอ เสกสื่อ AI by KGreat" /></Head>
+    <a className="skip" href="#main">ข้ามไปเนื้อหา</a><Header/><main id="main"><Hero/><Casting/><Reviews/><Studio/><Developer/></main><Contact/></>;
 }
