@@ -1,14 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.NODE_ENV === 'production' ? '/portfolio' : '');
+export default {
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   output: 'export',
-  basePath: '/portfolio',
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
- 
-}
-
-export default nextConfig
+  trailingSlash: true,
+  images: { unoptimized: true }
+};
