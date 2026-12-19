@@ -22,8 +22,8 @@ export const reviews = [
 ];
 
 export const socials = [
-  ['TikTok', '@kgreat_review', '18.4K', 'https://www.tiktok.com/@kgreat_review'],
+  ['TikTok', '@kgreat_review', '18.6K', 'https://www.tiktok.com/@kgreat_review'],
   ['Facebook', 'Siripra Kingchan', '2.1K', 'https://www.facebook.com/share/1DkeWDtqtT/?mibextid=wwXIfr'],
-  ['Instagram', '@kgreathoo', '1.2K', 'https://www.instagram.com/kgreathoo'],
+  ['Instagram', '@kgreathoo', '4.8K', 'https://www.instagram.com/kgreathoo'],
   ['Lemon8', 'kgreat_review', '', 'https://s.lemon8-app.com/s/GgsRFMNdMe']
 ];
