@@ -40,20 +40,23 @@ function Casting() {
 }
 
 function Collage() {
-  const bios = { TikTok: 'เกรธพาม่วน ชวนคุยทุกสิ่ง', Facebook: 'Siripra Kingchan', Instagram: 'Lifestyle · Review · Acting' };
-  const labels = { TikTok: 'ผู้ติดตาม', Facebook: 'ผู้ติดตาม', Instagram: 'ผู้ติดตาม' };
+  const caps = [
+    ['tiktok', 'TikTok @kgreat_review', 915, 185],
+    ['instagram', 'Instagram @kgreathoo', 480, 175],
+    ['facebook', 'Facebook Siripra Kingchan', 700, 155]
+  ];
+  const urlOf = name => socials.find(([p]) => p.toLowerCase() === name)[3];
   return <div className="collage" aria-label="โปรไฟล์ครีเอเตอร์ของเกรธ">
-    <img src={image('crop1.jpg')} width="790" height="1000" alt="เกรธยิ้มในชุดเลื่อมใต้แสงไฟยามค่ำ" />
-    <img src={image('crop2.jpg')} width="689" height="1000" alt="เกรธยืนในชุดเลื่อมสีเงิน" loading="lazy" />
-    <img src={image('crop3.jpg')} width="780" height="1000" alt="เกรธใส่แว่นกลมสีดำ" loading="lazy" />
-    <img src={image('crop4.jpg')} width="780" height="1000" alt="เกรธใส่แว่น เอียงหน้ายิ้ม" loading="lazy" />
-    <div className="collage-card">
-      <p className="collage-title">Creator profile</p>
-      {socials.filter(([p])=>bios[p]).map(([platform,handle,count,url])=><a className="collage-row" href={url} key={platform}>
-        <span><strong>{platform}</strong><small>{handle}</small></span>
-        <b>{count}<small>{labels[platform]}</small></b></a>)}
-      <p className="collage-foot">รับงานรีวิว · LINE: Kgreattheflash</p>
+    <div className="collage-faces">
+      <img src={image('crop1.jpg')} width="790" height="1000" alt="เกรธยิ้มในชุดเลื่อมใต้แสงไฟยามค่ำ" />
+      <img src={image('crop2.jpg')} width="689" height="1000" alt="เกรธยืนในชุดเลื่อมสีเงิน" loading="lazy" />
+      <img src={image('crop3.jpg')} width="780" height="1000" alt="เกรธใส่แว่นกลมสีดำ" loading="lazy" />
+      <img src={image('crop4.jpg')} width="780" height="1000" alt="เกรธใส่แว่น เอียงหน้ายิ้ม" loading="lazy" />
     </div>
+    <div className="collage-profiles">
+      {caps.map(([name,label,w,h])=><a key={name} href={urlOf(name)} aria-label={`เปิดโปรไฟล์ ${label}`}><img src={image(`cap-${name}.jpg`)} width={w} height={h} alt={`หน้าโปรไฟล์ ${label}`} loading="lazy" /></a>)}
+    </div>
+    <p className="collage-foot">แตะที่โปรไฟล์เพื่อเปิดช่อง · รับงานรีวิว LINE: Kgreattheflash</p>
   </div>;
 }
 
