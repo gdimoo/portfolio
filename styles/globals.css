@@ -56,3 +56,16 @@
     .row small { flex-shrink:0; }
   }
 }
+
+.collage { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:.25rem; max-width:34rem; margin:0 auto 1rem; }
+.collage > img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; display:block; }
+.collage-card { position:absolute; left:50%; top:56%; transform:translate(-50%,-50%); width:min(70%,20rem); background:#fffaf5; color:#211d1b; border-radius:.75rem; padding:.9rem 1rem; box-shadow:0 12px 40px rgba(0,0,0,.35); }
+.collage-title { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#712d40; margin-bottom:.35rem; }
+.collage-row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.4rem 0; border-top:1px solid #e3dbd0; }
+.collage-row span { display:flex; flex-direction:column; line-height:1.35; min-width:0; }
+.collage-row strong { font-size:.95rem; }
+.collage-row small { color:#665a55; font-size:.75rem; }
+.collage-row em { font-style:normal; font-size:.72rem; color:#712d40; }
+.collage-row b { display:flex; flex-direction:column; align-items:flex-end; font-size:1.25rem; line-height:1.1; flex-shrink:0; }
+.collage-foot { border-top:1px solid #e3dbd0; padding-top:.5rem; font-size:.75rem; color:#665a55; text-align:center; }
+@media(max-width:760px){ .collage-card { width:84%; padding:.7rem .8rem; } .collage-row b { font-size:1.05rem; } }

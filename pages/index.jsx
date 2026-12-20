@@ -39,8 +39,26 @@ function Casting() {
   </section>;
 }
 
+function Collage() {
+  const bios = { TikTok: 'เกรธพาม่วน ชวนคุยทุกสิ่ง', Facebook: 'Siripra Kingchan', Instagram: 'Lifestyle · Review · Acting' };
+  const labels = { TikTok: 'ผู้ติดตาม', Facebook: 'ผู้ติดตาม', Instagram: 'ผู้ติดตาม' };
+  return <div className="collage" aria-label="โปรไฟล์ครีเอเตอร์ของเกรธ">
+    <img src={image('crop1.jpg')} width="790" height="1000" alt="เกรธยิ้มในชุดเลื่อมใต้แสงไฟยามค่ำ" />
+    <img src={image('crop2.jpg')} width="689" height="1000" alt="เกรธยืนในชุดเลื่อมสีเงิน" loading="lazy" />
+    <img src={image('crop3.jpg')} width="780" height="1000" alt="เกรธใส่แว่นกลมสีดำ" loading="lazy" />
+    <img src={image('crop4.jpg')} width="780" height="1000" alt="เกรธใส่แว่น เอียงหน้ายิ้ม" loading="lazy" />
+    <div className="collage-card">
+      <p className="collage-title">Creator profile</p>
+      {socials.filter(([p])=>bios[p]).map(([platform,handle,count,url])=><a className="collage-row" href={url} key={platform}>
+        <span><strong>{platform}</strong><small>{handle}</small></span>
+        <b>{count}<small>{labels[platform]}</small></b></a>)}
+      <p className="collage-foot">รับงานรีวิว · LINE: Kgreattheflash</p>
+    </div>
+  </div>;
+}
+
 function Reviews() {
-  return <section className="burgundy" id="reviews"><div className="shell chapter split">
+  return <section className="burgundy" id="reviews"><div className="shell chapter pb-0"><Collage /></div><div className="shell chapter split">
     <div><p className="label">@kgreat_review</p><h2>Creator <i>edits.</i></h2><h3>เกรธพาม่วน ชวนคุยทุกสิ่ง</h3><p className="mt-3">หนังที่ดู ของที่ลอง และบาร์ที่แวะไป พร้อมเรื่องแมว ไอที สายมู และไลฟ์สไตล์ที่ชอบเล่าให้เพื่อนฟัง</p><p className="mt-5 text-sm">ถ่ายด้วย iPhone 17</p></div>
     <div>{reviews.map(([title,platform,url])=><a key={url} className="row" href={url}><strong>{title}</strong><small>{platform} ▷</small></a>)}</div>
   </div></section>;
